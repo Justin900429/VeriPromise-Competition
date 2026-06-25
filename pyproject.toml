@@ -1,0 +1,37 @@
+[project]
+name = "veripromise-submission"
+version = "1.0.0"
+description = "VeriPromiseESG 2026 — winning pipeline (attention-supervised hierarchical encoder ensemble)"
+readme = "README.md"
+requires-python = ">=3.10, <3.11"
+dependencies = [
+    # encoder training + inference
+    "torch==2.11.0",
+    "transformers>=4.51.0",
+    "scikit-learn>=1.6.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "pyyaml>=6.0.2",
+    "jsonlines>=4.0.0",
+    "tqdm>=4.67.0",
+    # local LLM for the VT fact-extraction step (scripts/vt_facts_qwen.py)
+    "vllm",
+    # external LLM for paraphrase-with-spans augmentation (scripts/paraphrase8_spans_gpt.py)
+    "openai>=1.40.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126" }]
+vllm = { url = "https://github.com/vllm-project/vllm/releases/download/v0.21.0/vllm-0.21.0+cu129-cp38-abi3-manylinux_2_34_x86_64.whl" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]

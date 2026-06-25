@@ -1,0 +1,25 @@
+encoder_name: "hfl/chinese-roberta-wwm-ext-large"
+
+data_path: "data/processed/train.jsonl"
+synth_paths:
+  - "data/synth/within_2y.jsonl"
+
+output_dir: "runs/prep_abl_attnsup_s123"
+
+seed: 123
+max_seq_length: 256
+batch_size: 32
+learning_rate: 2.0e-5
+weight_decay: 0.01
+dropout: 0.1
+num_epochs: 12
+patience: 4
+warmup_fraction: 0.10
+
+focal_gamma: 0.0
+label_smoothing: 0.0
+max_weight_ratio: 10.0
+multi_sample_dropout: 5
+use_head_attention: true
+head_hidden_size: null
+attn_sup_lambda: 0.1
